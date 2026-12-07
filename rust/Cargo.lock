@@ -2058,7 +2058,7 @@ dependencies = [
 [[package]]
 name = "rh-node-core"
 version = "0.1.1"
-source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#26c8cf33b174662ab6d5e26eb10426f4169c0337"
+source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#fde8846d640bdd1f821a02aa1868a13a86a8aa9a"
 dependencies = [
  "async-tungstenite",
  "base64 0.22.1",
@@ -2102,7 +2102,7 @@ dependencies = [
 [[package]]
 name = "rh-tunnel-protocol"
 version = "0.1.1"
-source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#26c8cf33b174662ab6d5e26eb10426f4169c0337"
+source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#fde8846d640bdd1f821a02aa1868a13a86a8aa9a"
 dependencies = [
  "async-tungstenite",
  "base64 0.22.1",
