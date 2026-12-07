@@ -84,6 +84,8 @@ A device build: `flutter build apk --release --split-per-abi --target-platform a
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `feat(ui): …`, `fix(service): …`,
   `build(android): …`, `docs: …`, `ci: …`. Scopes: `ui`, `service`, `android`, `rust`, `l10n`, `update`.
 - Every commit is signed off for the [DCO](https://developercertificate.org/): `git commit -s`.
+- Turn on the repository hooks once per clone: `git config core.hooksPath .githooks`. The `commit-msg` hook rejects a
+  subject that is not Conventional Commits or a message without a sign-off; CI checks the same and the pull request title.
 - One logical change per pull request, with the commands you ran; screenshots for anything visible. User-visible
   changes go under "Unreleased" in `CHANGELOG.md`.
 

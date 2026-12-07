@@ -70,8 +70,15 @@ The boot receiver started the node even with autostart switched off.
 Signed-off-by: Your Name <you@example.com>
 ```
 
-Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. A breaking change adds `!` after the
+Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`. A breaking change adds `!` after the
 type and a `BREAKING CHANGE:` footer.
+
+The subject is at most 100 characters. CI checks every commit and the pull request title (it becomes the squash
+commit on `main`). The same check runs locally before each commit once you turn on the repository's hooks:
+
+```sh
+git config core.hooksPath .githooks
+```
 
 ## Developer Certificate of Origin
 
