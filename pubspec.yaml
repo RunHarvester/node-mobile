@@ -23,7 +23,7 @@ dependencies:
     path: rust_builder
   url_launcher: ^6.3.3
   app_links: ^7.2.2
-  flutter_svg: ^2.5.0
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
