@@ -65,15 +65,14 @@ jobs:
           fi
       - run: flutter pub get
       - run: flutter build appbundle --release
-      # The Gradle build signs release builds with the debug key; Play needs the upload key, which stays offline.
-      - name: Remove the debug signature
+      # Without android/key.properties the release build is unsigned; Play needs the upload key, which stays offline.
+      - name: Bundle is unsigned
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p dist
           bundle="dist/runharvester-node-$VERSION.aab"
           cp build/app/outputs/bundle/release/app-release.aab "$bundle"
-          zip -q -d "$bundle" 'META-INF/*'
           if ! jarsigner -verify "$bundle" | grep -q 'jar is unsigned'; then
             echo "::error::the bundle still carries a signature"
             exit 1
