@@ -25,8 +25,6 @@ abstract class NodeApi {
   Future<void> rename(String name);
   Future<AccountView?> account();
   Future<List<AccessView>> listAccess();
-  Future<void> invite(String account);
-  Future<void> removeAccess(int userId);
   Future<ExitView> exitAddress();
   Future<void> signOut();
   Future<SignInStart> beginSignIn();
@@ -105,12 +103,6 @@ class RustNodeApi implements NodeApi {
 
   @override
   Future<List<AccessView>> listAccess() => rust.listAccess();
-
-  @override
-  Future<void> invite(String account) => rust.invite(account: account);
-
-  @override
-  Future<void> removeAccess(int userId) => rust.removeAccess(userId: userId);
 
   @override
   Future<ExitView> exitAddress() => rust.exitAddress();

@@ -22,7 +22,7 @@ flutter analyze
 flutter test
 # 64-bit ABIs only. Gradle rejects abiFilters together with --split-per-abi, so the ABIs are on the command line.
 flutter build apk --debug --split-per-abi --target-platform android-arm64,android-x64
-flutter build apk --release --split-per-abi --target-platform android-arm64,android-x64   # R8, fat LTO, debug signature
+flutter build apk --release --split-per-abi --target-platform android-arm64,android-x64   # R8, fat LTO, unsigned without android/key.properties
 # After changing rust/rh-node-mobile/src/api.rs:
 flutter_rust_bridge_codegen generate
 ```
@@ -73,4 +73,4 @@ The app updates only through Google Play (Play In-App Updates, flexible flow, `A
 
 ## Not done on purpose
 
-Release signing in the build (release builds use the debug key; the bundle for Google Play is signed with the upload key outside the repository, see the release runbook in node-desktop's `docs/RELEASING.md`), Keystore-encrypted secrets, a home-screen widget, iOS background work and builds, Android builds in CI on every pull request (CI runs `flutter analyze`, `flutter test` and the Rust checks; the app bundle is built on release tags).
+Release signing in the build (release builds are signed only when `android/key.properties` exists and are unsigned otherwise; the bundle for Google Play is signed with the upload key outside the repository, see the release runbook in node-desktop's `docs/RELEASING.md`), Keystore-encrypted secrets, a home-screen widget, iOS background work and builds, Android builds in CI on every pull request (CI runs `flutter analyze`, `flutter test` and the Rust checks; the app bundle is built on release tags).

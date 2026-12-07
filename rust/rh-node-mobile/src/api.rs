@@ -204,23 +204,6 @@ pub async fn list_access() -> Result<Vec<AccessView>, String> {
     Ok(entries.into_iter().map(AccessView::from).collect())
 }
 
-/// `account` is an e-mail or a numeric account id.
-pub async fn invite(account: String) -> Result<(), String> {
-    let node = instance()?;
-    let target = Arc::clone(&node.node);
-
-    node.run(async move { target.invite(&account).await.map_err(|error| error.to_string()) })
-        .await
-}
-
-pub async fn remove_access(user_id: u64) -> Result<(), String> {
-    let node = instance()?;
-    let target = Arc::clone(&node.node);
-
-    node.run(async move { target.remove_access(user_id).await.map_err(|error| error.to_string()) })
-        .await
-}
-
 /// The address websites see when traffic leaves through this phone, and its country.
 pub async fn exit_address() -> Result<ExitView, String> {
     instance()?

@@ -80,12 +80,6 @@ class FakeNodeApi implements NodeApi {
   Future<List<AccessView>> listAccess() async => [];
 
   @override
-  Future<void> invite(String account) async => calls.add('invite:$account');
-
-  @override
-  Future<void> removeAccess(int userId) async => calls.add('removeAccess:$userId');
-
-  @override
   Future<ExitView> exitAddress() async => ExitView(ip: '203.0.113.7', country: 'HU');
 
   @override

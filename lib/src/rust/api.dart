@@ -47,13 +47,6 @@ Future<AccountView?> account() => RustLib.instance.api.crateApiAccount();
 Future<List<AccessView>> listAccess() =>
     RustLib.instance.api.crateApiListAccess();
 
-/// `account` is an e-mail or a numeric account id.
-Future<void> invite({required String account}) =>
-    RustLib.instance.api.crateApiInvite(account: account);
-
-Future<void> removeAccess({required int userId}) =>
-    RustLib.instance.api.crateApiRemoveAccess(userId: userId);
-
 /// The address websites see when traffic leaves through this phone, and its country.
 Future<ExitView> exitAddress() => RustLib.instance.api.crateApiExitAddress();
 

@@ -167,9 +167,6 @@
   "accessEmpty": "Nobody else can use this node yet.",
   "accessLoading": "Loading…",
   "accessOffline": "Sign in to see who can use this node.",
-  "accessInvite": "Invite",
-  "accessInviteHint": "E-mail or account ID",
-  "accessRemove": "Remove access",
   "accessAccount": "Account {userId}",
   "@accessAccount": {
     "placeholders": {
@@ -278,7 +275,6 @@
   },
   "factUptime": "Online for",
   "limitsKeepOneHour": "Keep at least one hour on.",
-  "accessInviteSent": "Invitation sent",
   "settingsNodeName": "Node name",
   "settingsOn": "On",
   "settingsOff": "Off",

@@ -64,8 +64,9 @@ flutter run                          # on a device or an emulator
 flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64,android-x64
 ```
 
-A local release build is signed with the debug key; it installs and runs, but it is not the Google Play build and does
-not update itself. Checks, performance notes and how the app fits together are in [docs/MOBILE.md](docs/MOBILE.md).
+A release build is unsigned unless `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`)
+points at a keystore; the maintainer signs the Google Play bundle with the upload key. An unsigned APK does not install,
+so use `flutter run` or a debug build for local testing. Checks, performance notes and how the app fits together are in [docs/MOBILE.md](docs/MOBILE.md).
 
 ## Architecture
 

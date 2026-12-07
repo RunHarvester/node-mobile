@@ -303,15 +303,6 @@ class AppStringsEn extends AppStrings {
   String get accessOffline => 'Sign in to see who can use this node.';
 
   @override
-  String get accessInvite => 'Invite';
-
-  @override
-  String get accessInviteHint => 'E-mail or account ID';
-
-  @override
-  String get accessRemove => 'Remove access';
-
-  @override
   String accessAccount(int userId) {
     return 'Account $userId';
   }
@@ -541,9 +532,6 @@ class AppStringsEn extends AppStrings {
 
   @override
   String get limitsKeepOneHour => 'Keep at least one hour on.';
-
-  @override
-  String get accessInviteSent => 'Invitation sent';
 
   @override
   String get settingsNodeName => 'Node name';

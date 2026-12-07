@@ -9,7 +9,7 @@ import '../ui/app_icon.dart';
 import '../ui/controls.dart';
 import '../ui/kit.dart';
 
-/// Access: who may send jobs through this phone, with invitations and removal (`access_tab.rs`).
+/// Access: who may send jobs through this phone, read-only; people are added and removed on the website (`access_tab.rs`).
 class AccessScreen extends StatefulWidget {
   const AccessScreen({super.key});
 
@@ -18,7 +18,6 @@ class AccessScreen extends StatefulWidget {
 }
 
 class _AccessScreenState extends State<AccessScreen> {
-  final _invite = TextEditingController();
   List<AccessView>? _entries;
   bool _failed = false;
   bool _loaded = false;
@@ -33,12 +32,6 @@ class _AccessScreenState extends State<AccessScreen> {
     }
   }
 
-  @override
-  void dispose() {
-    _invite.dispose();
-    super.dispose();
-  }
-
   Future<void> _load() async {
     final api = ModelScope.of(context).api;
 
@@ -51,29 +44,6 @@ class _AccessScreenState extends State<AccessScreen> {
     } catch (_) {
       if (mounted) setState(() => _failed = true);
     }
-  }
-
-  Future<void> _run(Future<void> Function() action, {String? done}) async {
-    final messenger = ScaffoldMessenger.of(context);
-
-    try {
-      await action();
-      if (done != null) messenger.showSnackBar(SnackBar(content: Text(done)));
-      await _load();
-    } catch (error) {
-      messenger.showSnackBar(SnackBar(content: Text(error.toString())));
-    }
-  }
-
-  void _send(NodeModel model, AppStrings s) {
-    final account = _invite.text.trim();
-
-    if (account.isEmpty) return;
-
-    _run(() async {
-      await model.api.invite(account);
-      _invite.clear();
-    }, done: s.accessInviteSent);
   }
 
   @override
@@ -128,24 +98,15 @@ class _AccessScreenState extends State<AccessScreen> {
                           : MonoBadge(s.accessPending, fg: t.warn, bg: t.warnBg),
                     ],
                   ),
-                  trailing: IconTap(icon: Ic.close, label: s.accessRemove, onTap: () => _run(() => model.api.removeAccess(entry.userId))),
                 ),
           ],
         ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(child: FlatField(controller: _invite, hint: s.accessInviteHint, keyboardType: TextInputType.emailAddress, onSubmitted: (_) => _send(model, s))),
-            const SizedBox(width: 10),
-            FlatButton(label: s.accessInvite, primary: true, height: 52, icon: Ic.userPlus, onTap: () => _send(model, s)),
-          ],
-        ),
-        const SizedBox(height: 16),
         Text(s.accessManageHint, style: ts(t.text2, BrandTokens.textNote)),
         const SizedBox(height: 8),
         Align(
           alignment: Alignment.centerLeft,
-          child: FlatButton(label: s.accessManage, icon: Ic.external, onTap: () => model.api.openUrl(siteUrl)),
+          child: FlatButton(label: s.accessManage, icon: Ic.external, onTap: () => model.api.openUrl('$siteUrl/nodes')),
         ),
       ],
     );

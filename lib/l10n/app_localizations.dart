@@ -622,24 +622,6 @@ abstract class AppStrings {
   /// **'Sign in to see who can use this node.'**
   String get accessOffline;
 
-  /// No description provided for @accessInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite'**
-  String get accessInvite;
-
-  /// No description provided for @accessInviteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'E-mail or account ID'**
-  String get accessInviteHint;
-
-  /// No description provided for @accessRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove access'**
-  String get accessRemove;
-
   /// No description provided for @accessAccount.
   ///
   /// In en, this message translates to:
@@ -1059,12 +1041,6 @@ abstract class AppStrings {
   /// In en, this message translates to:
   /// **'Keep at least one hour on.'**
   String get limitsKeepOneHour;
-
-  /// No description provided for @accessInviteSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Invitation sent'**
-  String get accessInviteSent;
 
   /// No description provided for @settingsNodeName.
   ///
