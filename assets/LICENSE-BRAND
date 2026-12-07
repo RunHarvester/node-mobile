@@ -1,0 +1,19 @@
+RunHarvester brand files: All rights reserved.
+
+Copyright (C) 2026 Isentró Kft.
+
+The files listed below are the RunHarvester logo and the RunHarvester Node app icons. They are trademarks of
+Isentró Kft. and are NOT licensed under the GNU General Public License or any other open-source license that covers
+the rest of this repository. You may not use, copy, modify or distribute them except to build and run the official,
+unmodified RunHarvester Node, or as TRADEMARKS.md allows. A modified version distributed to others must replace them.
+
+  assets/images/logo.png
+  assets/icons/logo.svg
+  android/app/src/main/res/mipmap-*/ic_launcher*.png
+  android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+  android/app/src/main/res/drawable*/splash_logo.png
+  android/app/src/main/res/drawable/ic_stat_node.xml
+  ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png
+  ios/Runner/Assets.xcassets/LaunchImage.imageset/*.png
+
+See TRADEMARKS.md for what you may do with the RunHarvester name and logo.

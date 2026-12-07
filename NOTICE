@@ -1,0 +1,39 @@
+RunHarvester Node for Android
+Copyright (C) 2026 Isentró Kft.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See LICENSE.
+
+Additional permission under GNU GPL version 3 section 7
+
+If you modify this program, or any covered work, by linking or combining it with the Google Play Core libraries
+(com.google.android.play:*) or Google Play services libraries (com.google.android.gms:*), or a modified version of
+those libraries, containing parts covered by the terms of their own licenses, the licensors of this program grant you
+additional permission to convey the resulting work. Corresponding Source for a non-source form of such a combination
+shall not include the source code for the parts of those libraries used as well as that of the covered work.
+
+"RunHarvester", the RunHarvester logo and the app icons are trademarks of Isentró Kft. and are not licensed under the
+GPL. See TRADEMARKS.md and assets/LICENSE-BRAND.
+
+Third-party material in this repository:
+
+- assets/fonts: Manrope and IBM Plex Mono, SIL Open Font License 1.1 (assets/fonts/OFL.txt).
+- rust_builder/cargokit: Cargokit, MIT (rust_builder/cargokit/LICENSE).
+- assets/icons (all but logo.svg): icons from Lucide (https://lucide.dev), ISC License:
+
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other
+    copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+    Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+    granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING
+    ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL,
+    DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+    WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE
+    USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Dart, Kotlin and Rust dependencies are used under their own licenses, as recorded in pubspec.lock, the Gradle build and
+rust/Cargo.lock.

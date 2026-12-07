@@ -1,0 +1,102 @@
+# Contributing to RunHarvester Node for Android
+
+Thank you for helping. This guide explains how to propose a change and what a pull request needs to be merged.
+
+## Where to start
+
+- **Bug:** open an issue with the bug form. Search first; add your details to an existing issue if there is one.
+- **Question or idea:** start a thread in [Discussions](https://github.com/RunHarvester/node-mobile/discussions).
+- **Security problem:** never in public. Follow [SECURITY.md](SECURITY.md).
+- **Larger change** (new screen or setting, new platform, new dependency, packaging): open an issue or a discussion
+  first, so we can agree on the approach before you invest time.
+
+Issues labelled `good first issue` are a good entry point.
+
+## Development setup
+
+You need Flutter (stable channel, the version in `.github/workflows/ci.yml`), the Android SDK with NDK 28.2, a JDK 17,
+and Rust stable with the Android targets (`rustup target add aarch64-linux-android x86_64-linux-android
+armv7-linux-androideabi`). Details are in [docs/MOBILE.md](docs/MOBILE.md#build).
+
+```sh
+git clone https://github.com/RunHarvester/node-mobile
+cd node-mobile
+flutter pub get
+flutter run            # on a device or an emulator
+```
+
+`test/preview_main.dart` renders every screen with demo data and no network:
+`flutter run -t test/preview_main.dart`.
+
+### Working on core and the app together
+
+The node logic comes from [node-core](https://github.com/RunHarvester/node-core) through a git tag in `rust/Cargo.toml`. To
+try a core change here, clone both repositories side by side and create `.cargo/config.toml` at the root of this
+repository (it is listed in `.gitignore`; never commit it):
+
+```toml
+[patch."https://github.com/RunHarvester/node-core"]
+rh-node-core = { path = "../node-core/crates/rh-node-core" }
+```
+
+Core changes are released as a new node-core tag first; this repository then moves to that tag in its own pull request.
+
+## Before you open a pull request
+
+```sh
+flutter analyze
+flutter test
+cd rust && cargo fmt --all -- --check && cargo clippy --all-targets -- -D warnings && cargo test
+```
+
+After changing `rust/rh-node-mobile/src/api.rs`, regenerate the bindings with `flutter_rust_bridge_codegen generate`
+and commit the generated files with the change.
+
+- Add or update tests for the behaviour you change.
+- Update the docs in `docs/` when behaviour or commands change, and `CHANGELOG.md` ("Unreleased") for user-visible
+  changes. Attach screenshots for anything visible.
+- Follow the rules in [AGENTS.md](AGENTS.md): English comments that explain why, no ticket IDs, no personal paths or
+  hosts, product addresses only in the `config` module.
+
+## Commit messages
+
+We use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
+
+```text
+fix(service): restart the node after the phone reboots only when autostart is on
+
+The boot receiver started the node even with autostart switched off.
+
+Signed-off-by: Your Name <you@example.com>
+```
+
+Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. A breaking change adds `!` after the
+type and a `BREAKING CHANGE:` footer.
+
+## Developer Certificate of Origin
+
+Every commit must be signed off. By adding a `Signed-off-by` line you certify the
+[Developer Certificate of Origin 1.1](https://developercertificate.org/): that you wrote the change or otherwise have
+the right to submit it under this project's license.
+
+```sh
+git commit -s                         # signs off a new commit
+git rebase --signoff origin/main      # signs off the commits already on your branch
+```
+
+The name and e-mail must match the commit author. A pull request with an unsigned commit fails the `DCO` check. We do
+not ask for a contributor license agreement.
+
+## Review and merge
+
+- CI must be green. The first workflow run of a new contributor waits for a maintainer's approval; that is a security
+  measure, not a judgement of your change.
+- A maintainer reviews every pull request. Expect questions about privacy, battery and data use, and both build
+  configurations where they apply.
+- Pull requests are squash-merged into `main`; the title becomes the commit subject, so make it a good Conventional
+  Commit.
+
+## License of contributions
+
+Your contribution is licensed under GPL-3.0-or-later, the license of this repository. The names, logos and icons of
+RunHarvester are not part of that license; see [TRADEMARKS.md](TRADEMARKS.md).

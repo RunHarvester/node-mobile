@@ -1,0 +1,16 @@
+/// This is copied from Cargokit (which is the official way to use it currently)
+/// Details: https://fzyzcjy.github.io/flutter_rust_bridge/manual/integrate/builtin
+
+Experimental repository to provide glue for seamlessly integrating cargo build
+with flutter plugins and packages.
+
+See https://matejknopp.com/post/flutter_plugin_in_rust_with_no_prebuilt_binaries/
+for a tutorial on how to use Cargokit.
+
+Example plugin available at https://github.com/irondash/hello_rust_ffi_plugin.
+
+
+Local changes in this copy (mobile/rust_builder/cargokit), re-apply after updating cargokit:
+- build_tool/lib/src/artifacts_provider.dart: the library file name replaces '-' with '_' in the package name,
+  because the crate is called rh-node-mobile and cargo names the library librh_node_mobile.so.
+- gradle/plugin.gradle: debug builds no longer add the 32-bit x86 target.

@@ -1,0 +1,6 @@
+rust_input: crate::api
+rust_root: rust/rh-node-mobile
+dart_output: lib/src/rust
+# u64 counters become Dart ints (64-bit on every supported platform; web is not a target).
+type_64bit_int: true
+web: false

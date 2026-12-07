@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.1] - <RELEASE_DATE>
+
+First public release.
+
+### Added
+
+- Android app (8.0 and later): sign-in in the browser with a deep link back into the app, start and stop sharing,
+  Home with speed, traffic and connection tiles, activity chart, access list, limits (speed, daily volume, schedule,
+  only while charging, only on Wi-Fi, UDP on or off).
+- Foreground service that runs the node with a persistent notification, restart after reboot when autostart is on,
+  Quick Settings tile.
+- Updates through Google Play In-App Updates (flexible flow); copies not installed from Play never update themselves.
+- Site and support address configurable at build time with `--dart-define`.
+
+[Unreleased]: https://github.com/RunHarvester/node-mobile/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/RunHarvester/node-mobile/releases/tag/v0.1.1

@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["rh-node-mobile"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+authors = ["Isentró Kft."]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/RunHarvester/node-mobile"
+
+[workspace.dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+url = "2"
+# Pinned to a node-core tag; local work against a sibling checkout overrides it with an uncommitted `[patch]` in
+# `.cargo/config.toml` at the repository root.
+rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1" }
+
+# The release profile of every node repo. `flutter_rust_bridge.yaml` passes the same LTO and codegen settings to
+# cargokit; `strip` comes only from here.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true

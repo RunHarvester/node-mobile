@@ -1,0 +1,295 @@
+{
+  "@@locale": "en",
+  "appName": "RunHarvester Node",
+  "stateSignedOut": "Signed out",
+  "reasonSignedOut": "Sign in to use this phone as your own proxy.",
+  "stateOff": "Not sharing",
+  "reasonOff": "Nothing goes through this phone.",
+  "stateConnecting": "Connecting…",
+  "reasonConnecting": "Opening a secure tunnel to RunHarvester.",
+  "stateOnline": "Sharing",
+  "reasonOnlinePrivate": "Your RunHarvester jobs reach websites through this phone.",
+  "statePaused": "Paused",
+  "reasonPausedBattery": "Not charging. Resumes when plugged in.",
+  "reasonPausedMetered": "Mobile data in use. Resumes on Wi-Fi.",
+  "reasonPausedSchedule": "Outside your schedule. Resumes when the next window starts.",
+  "reasonPausedDailyLimit": "Daily data cap reached. Resumes at midnight.",
+  "reasonPausedMonthlyLimit": "Monthly data volume reached. Resumes next month.",
+  "stateUnreachable": "Can’t reach RunHarvester",
+  "stateRevoked": "Access revoked",
+  "reasonRevoked": "This node was disconnected from your account on runharvester.com.",
+  "stateUpdateRequired": "Update required",
+  "reasonUpdateRequired": "This version can no longer connect. Update the app to keep sharing.",
+  "stateReplaced": "Stopped",
+  "reasonReplaced": "This node connected from another place. Turn it on to take it back.",
+  "reasonPausedManual": "You paused the node. It resumes at {resumeAt}.",
+  "@reasonPausedManual": {
+    "placeholders": {
+      "resumeAt": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonUnreachable": "Check your internet connection. Retrying in {seconds} s (attempt {attempt}).",
+  "@reasonUnreachable": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "attempt": {
+        "type": "int"
+      }
+    }
+  },
+  "actionResumeNow": "Resume now",
+  "actionRetryNow": "Retry now",
+  "actionSignInAgain": "Sign in again",
+  "actionTurnOn": "Start sharing",
+  "actionTurnOff": "Stop sharing",
+  "accountUnknown": "Signed in",
+  "modeOnlyMe": "Private",
+  "factExit": "Websites see",
+  "factExitHint": "The address and country websites see when traffic leaves through this phone.",
+  "factChecking": "Checking…",
+  "factAccess": "Access",
+  "factSharingFor": "Sharing for",
+  "factLastConnection": "Last connection",
+  "factLimits": "Limits",
+  "factNoneToday": "None today",
+  "factNotSharing": "—",
+  "limitsNone": "None",
+  "limitsNotSet": "No limit set",
+  "limitsOnSchedule": "on a schedule",
+  "trafficTitle": "Today",
+  "trafficSpeed": "Speed now",
+  "trafficToday": "Traffic today",
+  "trafficThisHour": "This hour",
+  "trafficConnections": "Connections",
+  "atClock": "at {time}",
+  "@atClock": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "speedPair": "↓ {down}  ↑ {up} Mbit/s",
+  "@speedPair": {
+    "placeholders": {
+      "down": {
+        "type": "String"
+      },
+      "up": {
+        "type": "String"
+      }
+    }
+  },
+  "connections": "{now} now · {today} today",
+  "@connections": {
+    "placeholders": {
+      "now": {
+        "type": "int"
+      },
+      "today": {
+        "type": "int"
+      }
+    }
+  },
+  "perDay": "{volume} a day",
+  "@perDay": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "nodeNamePlaceholder": "Node name",
+  "routeThisPhone": "This phone",
+  "routeRunHarvester": "RunHarvester",
+  "routeWebsites": "Websites",
+  "tabHome": "Home",
+  "tabActivity": "Activity",
+  "tabAccess": "Access",
+  "tabLimits": "Limits",
+  "download": "Download",
+  "upload": "Upload",
+  "rateUnit": "Mbit/s",
+  "noTraffic": "No traffic right now",
+  "today": "Traffic today",
+  "openSessions": "Connections now",
+  "sessionsToday": "Connections today",
+  "sessionsTodayCount": "{count} today",
+  "@sessionsTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hourlyTitle": "Traffic today by hour",
+  "hourlyEmpty": "No traffic yet today",
+  "hourlyEmptyHint": "Add this node to a proxy profile on runharvester.com and send a job through it.",
+  "openProxyProfiles": "Open proxy profiles",
+  "chartStart": "30 s ago",
+  "chartEnd": "now",
+  "chartScale": "{topMegabits} Mbit/s",
+  "@chartScale": {
+    "placeholders": {
+      "topMegabits": {
+        "type": "String"
+      }
+    }
+  },
+  "hourlyMax": "Busiest hour: {volume}",
+  "@hourlyMax": {
+    "placeholders": {
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "ofCapToday": "Traffic today, of {cap}",
+  "@ofCapToday": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "accessTitle": "People with access",
+  "accessNote": "Private use is free for everyone listed",
+  "accessYou": "You",
+  "accessOwner": "owner",
+  "accessActive": "accepted",
+  "accessPending": "waiting",
+  "accessPendingInvitation": "Pending invitation",
+  "accessLoadFailed": "Couldn’t load who has access",
+  "accessEmpty": "Nobody else can use this node yet.",
+  "accessLoading": "Loading…",
+  "accessOffline": "Sign in to see who can use this node.",
+  "accessInvite": "Invite",
+  "accessInviteHint": "E-mail or account ID",
+  "accessRemove": "Remove access",
+  "accessAccount": "Account {userId}",
+  "@accessAccount": {
+    "placeholders": {
+      "userId": {
+        "type": "int"
+      }
+    }
+  },
+  "accessId": "ID {userId}",
+  "@accessId": {
+    "placeholders": {
+      "userId": {
+        "type": "int"
+      }
+    }
+  },
+  "limitsTitle": "Your limits",
+  "limitsNote": "Apply to all traffic through this node",
+  "limitSpeed": "Speed limit",
+  "limitDailyCap": "Daily data cap",
+  "limitNone": "No limit",
+  "limitSchedule": "Schedule",
+  "limitScheduleHint": "Tap the hours when this node may carry traffic. All hours on means always.",
+  "limitBattery": "Only while charging",
+  "limitBatteryHint": "No traffic on battery power, so it doesn’t drain.",
+  "limitMetered": "Only on Wi-Fi",
+  "limitMeteredHint": "No traffic on mobile data or any connection Android marks as metered.",
+  "limitUdp": "Allow UDP",
+  "limitUdpHint": "Lets browsers use QUIC (HTTP/3) through this phone. Off, they fall back to TCP.",
+  "limitsFailed": "Couldn’t save limits: {error}",
+  "@limitsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun",
+  "settingsTitle": "Settings",
+  "settingsAutostart": "Start after reboot",
+  "settingsAutostartHint": "Starts sharing when the phone boots",
+  "settingsNotifications": "Notifications",
+  "settingsBattery": "Background activity",
+  "menuOpenSite": "Open runharvester.com",
+  "menuSignOut": "Sign out",
+  "aboutTitle": "About",
+  "aboutText": "Uses this phone as your own exit for RunHarvester jobs. It opens no inbound port and never records which sites were visited.",
+  "aboutVersion": "Version",
+  "aboutPlatform": "Platform",
+  "aboutDeveloper": "Developer",
+  "aboutDeveloperName": "RunHarvester",
+  "aboutWebsite": "Website",
+  "aboutSupport": "Support",
+  "aboutLicense": "License",
+  "aboutLicenseName": "GPL-3.0-or-later",
+  "aboutClose": "Close",
+  "aboutCopyright": "© 2026 Isentró Kft.",
+  "hintNotificationsOff": "Notifications are off. The node keeps running, but you won’t see its status in the shade.",
+  "hintBatteryOptimization": "Android may stop the node to save battery. Allow it to run in the background.",
+  "hintOpenSettings": "Open settings",
+  "hintDismiss": "Not now",
+  "updateAvailable": "Update available",
+  "updateInstall": "Update",
+  "updateDownloading": "Downloading the update…",
+  "updateReady": "The update is ready.",
+  "updateRestart": "Restart to update",
+  "signInTitle": "Use this phone as your own proxy",
+  "signInText": "Sign in with your RunHarvester account. Your browser opens a page that shows exactly what this app is allowed to do.",
+  "signInButton": "Sign in with browser",
+  "signInWaiting": "Waiting for the browser…",
+  "signInWaitingText": "Approve the sign-in in your browser, then come back here.",
+  "signInCancel": "Cancel",
+  "signInCopyLink": "Copy link",
+  "signInLinkCopied": "Link copied",
+  "signInFailed": "Sign-in failed: {error}",
+  "@signInFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "modeTitle": "Who can use this node?",
+  "modeText": "Your node works right away for you and the people you invite.",
+  "modeOnlyMeText": "Private. Free for you and accounts you invite.",
+  "modeParticipants": "Participant network",
+  "modeParticipantsText": "Share with other customers and earn credits. Coming later.",
+  "soon": "Soon",
+  "continueLabel": "Continue",
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "factUptime": "Online for",
+  "limitsKeepOneHour": "Keep at least one hour on.",
+  "accessInviteSent": "Invitation sent",
+  "settingsNodeName": "Node name",
+  "settingsOn": "On",
+  "settingsOff": "Off",
+  "signOutConfirm": "Sign out of this phone? The node stops sharing.",
+  "settingsAllowed": "Allowed",
+  "settingsRestricted": "Restricted by battery saver. Tap to allow.",
+  "creditsTitle": "Scraping credits",
+  "creditsPrivateNote": "Private use earns no credits. With the participant network, traffic other customers send through this node will earn credits that pay part of your RunHarvester bill.",
+  "accessManage": "Manage sharing on the website",
+  "accessManageHint": "Invite people or remove access on runharvester.com.",
+  "menuVersion": "Version",
+  "settingsAutostartMenu": "Start after reboot",
+  "scheduleAllDay": "All hours on means always."
+}

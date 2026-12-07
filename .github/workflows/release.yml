@@ -1,0 +1,128 @@
+name: Release
+
+# Builds the Android app bundle from a version tag and attaches it, unsigned, to a draft GitHub release. The maintainer
+# signs it with the upload key on their own machine and uploads it to Google Play; that key never reaches GitHub.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+  NDK_VERSION: "28.2.13676358"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: App bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag matches pubspec.yaml and rust/Cargo.toml
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          app="$(sed -n 's/^version: *\([0-9][^+ ]*\).*$/\1/p' pubspec.yaml | head -n 1)"
+          rust="$(sed -n 's/^version = "\(.*\)"$/\1/p' rust/Cargo.toml | head -n 1)"
+          if [ "v$app" != "$TAG" ] || [ "v$rust" != "$TAG" ]; then
+            echo "::error::tag $TAG does not match pubspec.yaml ($app) and rust/Cargo.toml ($rust)"
+            exit 1
+          fi
+          echo "version=$app" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Rust toolchain and Android targets
+        run: |
+          rustup toolchain install stable --profile minimal && rustup default stable
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - name: Android NDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" > /dev/null
+      - name: No release configuration enables dev-insecure
+        working-directory: rust
+        run: |
+          if cargo tree --locked --target all -e features | grep -F 'feature "dev-insecure"'; then
+            echo "::error::the Rust facade enables rh-tunnel-protocol/dev-insecure"
+            exit 1
+          fi
+      - run: flutter pub get
+      - run: flutter build appbundle --release
+      # The Gradle build signs release builds with the debug key; Play needs the upload key, which stays offline.
+      - name: Remove the debug signature
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p dist
+          bundle="dist/runharvester-node-$VERSION.aab"
+          cp build/app/outputs/bundle/release/app-release.aab "$bundle"
+          zip -q -d "$bundle" 'META-INF/*'
+          if ! jarsigner -verify "$bundle" | grep -q 'jar is unsigned'; then
+            echo "::error::the bundle still carries a signature"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-android
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Draft release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the draft release
+      id-token: write # sign the build provenance attestation
+      attestations: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      TAG: ${{ github.ref_name }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-android
+          path: dist
+      - name: Checksums
+        run: cd dist && sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Release notes
+        run: |
+          {
+            awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {found=1; next} found && /^## \[/ {exit} found {print}' CHANGELOG.md
+            echo
+            echo "Install from [Google Play](https://play.google.com/store/apps/details?id=com.runharvester.node); updates come only through Play."
+            echo "The attached app bundle is unsigned: it is the input of the Play upload, not an installable app."
+            echo
+            echo "<!-- Before publishing: sign the bundle with the upload key and upload it to Play Console (node-desktop docs/RELEASING.md, Android). -->"
+          } > notes.md
+          cat notes.md
+      - name: Create the draft release
+        run: |
+          gh release create "$TAG" --draft --verify-tag \
+            --title "RunHarvester Node for Android $VERSION" --notes-file notes.md dist/*

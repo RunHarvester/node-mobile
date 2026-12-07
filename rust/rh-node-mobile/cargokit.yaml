@@ -1,0 +1,11 @@
+# Release builds of the Rust core favour relay speed over size.
+cargo:
+  release:
+    toolchain: stable
+    extra_flags:
+      - --config
+      - profile.release.lto="fat"
+      - --config
+      - profile.release.codegen-units=1
+      - --config
+      - profile.release.opt-level=3
