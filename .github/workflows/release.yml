@@ -113,8 +113,14 @@ jobs:
           subject-path: dist/*
       - name: Release notes
         run: |
+          # Every release carries its changelog section; a tag without one is a mistake, not a release.
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {found=1; next} found && /^## \[/ {exit} found {print}' CHANGELOG.md > changes.md
+          if ! grep -q '[^[:space:]]' changes.md; then
+            echo "::error::CHANGELOG.md has no section '## [$VERSION] - <date>' with content; add it before tagging."
+            exit 1
+          fi
           {
-            awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {found=1; next} found && /^## \[/ {exit} found {print}' CHANGELOG.md
+            cat changes.md
             echo
             echo "Install from [Google Play](https://play.google.com/store/apps/details?id=com.runharvester.node); updates come only through Play."
             echo "The attached app bundle is unsigned: it is the input of the Play upload, not an installable app."
@@ -125,4 +131,4 @@ jobs:
       - name: Create the draft release
         run: |
           gh release create "$TAG" --draft --verify-tag \
-            --title "RunHarvester Node for Android $VERSION" --notes-file notes.md dist/*
+            --title "RunHarvester Node for Android $VERSION" --notes-file notes.md --generate-notes dist/*
