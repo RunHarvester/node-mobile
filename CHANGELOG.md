@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-07
+
+### Changed
+
+- Updated dependencies: material_ui 1.12.0, flutter_svg 2.5.1, cupertino_icons 2.0.0, Gradle 9.9.3, Android Gradle
+  plugin 9.5.3, Kotlin 2.5.0, jni 0.22, url 2.5.9, and node-core's async-tungstenite 0.35 and ed25519-dalek 3.
+
 ## [0.1.1] - 2026-12-07
 
 First public release.
@@ -21,5 +28,6 @@ First public release.
 - Updates through Google Play In-App Updates (flexible flow); copies not installed from Play never update themselves.
 - Site and support address configurable at build time with `--dart-define`.
 
-[Unreleased]: https://github.com/RunHarvester/node-mobile/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/RunHarvester/node-mobile/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/RunHarvester/node-mobile/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/RunHarvester/node-mobile/releases/tag/v0.1.1

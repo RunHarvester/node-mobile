@@ -3,7 +3,7 @@ resolver = "3"
 members = ["rh-node-mobile"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 authors = ["Isentró Kft."]
 license = "GPL-3.0-or-later"
@@ -17,7 +17,7 @@ tokio = { version = "1", features = ["full"] }
 url = "2"
 # Pinned to a node-core tag; local work against a sibling checkout overrides it with an uncommitted `[patch]` in
 # `.cargo/config.toml` at the repository root.
-rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.1" }
+rh-node-core = { git = "https://github.com/RunHarvester/node-core", tag = "v0.1.2" }
 
 # The release profile of every node repo. `flutter_rust_bridge.yaml` passes the same LTO and codegen settings to
 # cargokit; `strip` comes only from here.
