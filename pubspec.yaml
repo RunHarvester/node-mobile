@@ -2,7 +2,7 @@ name: runharvester_node
 description: "RunHarvester Node: use this phone as your own exit for RunHarvester jobs. Copyright (C) 2026 Isentró Kft."
 publish_to: 'none'
 # Matches the Rust workspace version, which the gateway sees.
-version: 0.1.1+2
+version: 0.1.2+3
 
 environment:
   sdk: ^3.14.0

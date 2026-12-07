@@ -1996,8 +1996,8 @@ dependencies = [
 
 [[package]]
 name = "rh-node-core"
-version = "0.1.1"
-source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#fde8846d640bdd1f821a02aa1868a13a86a8aa9a"
+version = "0.1.2"
+source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.2#3e0d95ef85f574ccf7610f67e1df5ab348a318a0"
 dependencies = [
  "async-tungstenite",
  "base64 0.23.1",
@@ -2026,7 +2026,7 @@ dependencies = [
 
 [[package]]
 name = "rh-node-mobile"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "chrono",
  "flutter_rust_bridge",
@@ -2040,8 +2040,8 @@ dependencies = [
 
 [[package]]
 name = "rh-tunnel-protocol"
-version = "0.1.1"
-source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.1#fde8846d640bdd1f821a02aa1868a13a86a8aa9a"
+version = "0.1.2"
+source = "git+https://github.com/RunHarvester/node-core?tag=v0.1.2#3e0d95ef85f574ccf7610f67e1df5ab348a318a0"
 dependencies = [
  "async-tungstenite",
  "base64 0.23.1",
