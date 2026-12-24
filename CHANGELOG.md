@@ -7,6 +7,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-24
+
+### Fixed
+
+- Turning the node on no longer crashes the app on Android 8 and 9.
+- A sign-in link that belongs to another or an earlier sign-in is ignored instead of ending the one in progress.
+- Cancelling a sign-in and starting a new one no longer lets the cancelled one stop it minutes later.
+
+### Security
+
+- node-core 0.1.3: stricter address policy (only `2000::/3` is public IPv6; the node refuses its own addresses and its
+  own IPv6 network), and stalled or half-closed streams no longer hold a slot. See its
+  [changelog](https://github.com/RunHarvester/node-core/blob/v0.1.3/CHANGELOG.md).
+
 ## [0.1.2] - 2026-12-07
 
 ### Changed
@@ -28,6 +42,7 @@ First public release.
 - Updates through Google Play In-App Updates (flexible flow); copies not installed from Play never update themselves.
 - Site and support address configurable at build time with `--dart-define`.
 
-[Unreleased]: https://github.com/RunHarvester/node-mobile/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/RunHarvester/node-mobile/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/RunHarvester/node-mobile/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/RunHarvester/node-mobile/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/RunHarvester/node-mobile/releases/tag/v0.1.1

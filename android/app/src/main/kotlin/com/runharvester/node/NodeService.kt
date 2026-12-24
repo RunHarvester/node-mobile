@@ -8,6 +8,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -83,11 +84,12 @@ class NodeService : Service() {
     /** False when there is nothing to run: the owner is signed out or turned the node off before the kill. */
     private fun startNode(): Boolean {
         // Android requires startForeground after startForegroundService, even when there turns out to be nothing to run.
-        startForeground(
-            NOTIFICATION_ID,
-            buildNotification(),
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE,
-        )
+        // The overload with a type exists since Android 10; on 8 and 9 calling it kills the app.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, buildNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            startForeground(NOTIFICATION_ID, buildNotification())
+        }
 
         if (!NodeBridge.isSignedIn() || !Prefs.enabled(this)) {
             stopForeground(STOP_FOREGROUND_REMOVE)

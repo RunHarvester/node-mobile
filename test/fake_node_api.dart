@@ -46,6 +46,10 @@ class FakeNodeApi implements NodeApi {
   bool updateCheckFails = false;
   final updateDownload = Completer<bool>();
 
+  /// With [loopback], every sign-in waits for its own entry here, like the listener in Rust.
+  bool loopback = false;
+  final loopbackWaits = <Completer<void>>[];
+
   @override
   Stream<NodeStatus> status() => statuses.stream;
 
@@ -86,13 +90,17 @@ class FakeNodeApi implements NodeApi {
   Future<void> signOut() async => calls.add('signOut');
 
   @override
-  Future<SignInStart> beginSignIn() async => SignInStart(url: 'https://app.example.test/node/authorize', mode: SignInMode.deepLink);
+  Future<SignInStart> beginSignIn() async => SignInStart(url: 'https://app.example.test/node/authorize', mode: loopback ? SignInMode.loopback : SignInMode.deepLink);
 
   @override
   Future<void> completeDeepLink(String uri) async => calls.add('completeDeepLink');
 
   @override
-  Future<void> finishLoopbackSignIn() async => calls.add('finishLoopback');
+  Future<void> finishLoopbackSignIn() {
+    calls.add('finishLoopback');
+    loopbackWaits.add(Completer<void>());
+    return loopbackWaits.last.future;
+  }
 
   @override
   Future<void> cancelSignIn() async => calls.add('cancelSignIn');
