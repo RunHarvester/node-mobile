@@ -37,6 +37,33 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a cancelled sign-in that fails later does not cancel the one that replaced it', (tester) async {
+    final api = FakeNodeApi()..loopback = true;
+
+    await tester.pumpWidget(NodeApp(api: api));
+    await tester.pump();
+    api.statuses.add(status(StatusKind.signedOut));
+    await tester.pump(const Duration(milliseconds: 50));
+
+    Future<void> tap(String label) async {
+      await tester.tap(find.text(label));
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    await tap('Sign in with browser');
+    await tap('Cancel');
+    await tap('Sign in with browser');
+    api.calls.clear();
+    api.loopbackWaits.first.completeError('timed out waiting for the browser');
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(api.loopbackWaits, hasLength(2));
+    expect(api.calls, isNot(contains('cancelSignIn')));
+    expect(find.text('Cancel'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('shows the one-time mode step after the first sign-in', (tester) async {
     final api = FakeNodeApi(modeSeenAlready: false);
 

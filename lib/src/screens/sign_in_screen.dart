@@ -30,6 +30,10 @@ class _SignInScreenState extends State<SignInScreen> {
   String? _url;
   StreamSubscription<Uri>? _links;
 
+  /// Counts sign-ins and cancels. Whatever an earlier attempt still reports (the loopback listener fails minutes after a
+  /// cancel) must not touch the current one.
+  int _attempt = 0;
+
   @override
   void dispose() {
     _links?.cancel();
@@ -38,6 +42,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   Future<void> _begin() async {
     final api = widget.model.api;
+    final attempt = ++_attempt;
 
     setState(() {
       _waiting = true;
@@ -48,6 +53,8 @@ class _SignInScreenState extends State<SignInScreen> {
     try {
       final start = await api.beginSignIn();
 
+      if (attempt != _attempt) return;
+
       _url = start.url;
 
       if (start.mode == SignInMode.deepLink) {
@@ -56,7 +63,7 @@ class _SignInScreenState extends State<SignInScreen> {
           try {
             await api.completeDeepLink(uri.toString());
           } catch (error) {
-            _fail(error);
+            _fail(error, attempt);
           }
         });
       }
@@ -66,11 +73,13 @@ class _SignInScreenState extends State<SignInScreen> {
       // The loopback listener answers when the browser comes back; the status stream moves the app on after that.
       if (start.mode == SignInMode.loopback) await api.finishLoopbackSignIn();
     } catch (error) {
-      _fail(error);
+      _fail(error, attempt);
     }
   }
 
-  void _fail(Object error) {
+  void _fail(Object error, int attempt) {
+    if (attempt != _attempt) return;
+
     widget.model.api.cancelSignIn();
     _links?.cancel();
 
@@ -83,6 +92,7 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   void _cancel() {
+    _attempt++;
     widget.model.api.cancelSignIn();
     _links?.cancel();
     setState(() {

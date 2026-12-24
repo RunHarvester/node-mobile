@@ -81,16 +81,28 @@ impl Singleton {
         }
     }
 
-    /// Takes the redirect the browser sent back. The pending request is dropped whatever happens, so a bad or
-    /// forged link never leaves a half-open sign-in behind.
+    /// Takes the redirect the browser sent back. A link without our `state` is ignored and the sign-in keeps waiting: any
+    /// app or web page can open the scheme, and Android replays the link that launched the app.
     pub(crate) async fn complete_deep_link(&self, uri: &str) -> Result<(), String> {
-        let pending = std::mem::replace(&mut *lock(&self.pending), Pending::None);
-        let Pending::DeepLink(request) = pending else {
-            *lock(&self.pending) = pending;
+        let (request, code) = {
+            let mut pending = lock(&self.pending);
 
-            return Err("no sign-in is waiting for a link".to_owned());
+            match std::mem::replace(&mut *pending, Pending::None) {
+                Pending::DeepLink(request) => match callback_code(uri, &request) {
+                    Some(code) => (request, code?),
+                    None => {
+                        *pending = Pending::DeepLink(request);
+
+                        return Ok(());
+                    }
+                },
+                other => {
+                    *pending = other;
+
+                    return Err("no sign-in is waiting for a link".to_owned());
+                }
+            }
         };
-        let code = callback_code(uri, &request)?;
 
         self.node
             .finish_sign_in(&request, &code)
@@ -135,19 +147,19 @@ async fn deep_link_accepted(config: &NodeConfig) -> bool {
         .is_ok_and(|response| response.status().is_success())
 }
 
-/// The authorization code from the deep link, after checking that it is our redirect and carries our `state`.
-fn callback_code(uri: &str, request: &AuthorizationRequest) -> Result<String, String> {
-    let link = Url::parse(uri).map_err(|_| "unexpected sign-in link".to_owned())?;
-    let expected = Url::parse(&request.redirect_uri).map_err(|_| "unexpected sign-in link".to_owned())?;
+/// The authorization code from the deep link, or why there is none; `None` when it is not our redirect or does not carry
+/// our `state`.
+fn callback_code(uri: &str, request: &AuthorizationRequest) -> Option<Result<String, String>> {
+    let link = Url::parse(uri).ok()?;
+    let expected = Url::parse(&request.redirect_uri).ok()?;
 
     if link.scheme() != expected.scheme() || link.host_str().is_some() || link.path() != expected.path() {
-        return Err("unexpected sign-in link".to_owned());
+        return None;
     }
 
-    request
-        .callback(link.query().unwrap_or_default())
-        .ok_or_else(|| "the sign-in link does not belong to this sign-in".to_owned())?
-        .map_err(|error| error.to_string())
+    let code = request.callback(link.query().unwrap_or_default())?;
+
+    Some(code.map_err(|error| error.to_string()))
 }
 
 #[cfg(test)]
@@ -168,7 +180,7 @@ mod tests {
 
         assert_eq!(
             callback_code(&link(&format!("code=abc&state={}", request.state)), &request),
-            Ok("abc".to_owned())
+            Some(Ok("abc".to_owned()))
         );
     }
 
@@ -176,8 +188,27 @@ mod tests {
     fn rejects_a_foreign_or_missing_state() {
         let request = request();
 
-        assert!(callback_code(&link("code=abc&state=forged"), &request).is_err());
-        assert!(callback_code(&link("code=abc"), &request).is_err());
+        assert!(callback_code(&link("code=abc&state=forged"), &request).is_none());
+        assert!(callback_code(&link("code=abc"), &request).is_none());
+    }
+
+    /// Any app or web page can open the redirect scheme, and Android replays the link that launched the app: neither may
+    /// end the sign-in that is waiting for its own link.
+    #[test]
+    fn a_foreign_link_leaves_the_pending_sign_in_alone() {
+        let dir = std::env::temp_dir().join(format!("rh-mobile-foreign-link-{}", std::process::id()));
+        let singleton = Singleton::new(NodeConfig {
+            secret_backend: rh_node_core::SecretBackend::File,
+            ..NodeConfig::new(dir)
+        })
+        .unwrap();
+
+        *lock(&singleton.pending) = Pending::DeepLink(request());
+
+        for uri in [link("code=abc&state=forged"), "com.runharvester.node:/other".to_owned()] {
+            assert_eq!(singleton.runtime.block_on(singleton.complete_deep_link(&uri)), Ok(()));
+            assert!(matches!(*lock(&singleton.pending), Pending::DeepLink(_)));
+        }
     }
 
     #[test]
@@ -190,24 +221,32 @@ mod tests {
                 &format!("com.runharvester.node:/other?code=abc&state={state}"),
                 &request
             )
-            .is_err()
+            .is_none()
         );
         assert!(
             callback_code(
                 &format!("com.runharvester.node://host/callback?code=abc&state={state}"),
                 &request
             )
-            .is_err()
+            .is_none()
         );
         assert!(
             callback_code(
                 &format!("https://evil.example/callback?code=abc&state={state}"),
                 &request
             )
-            .is_err()
+            .is_none()
         );
-        assert!(callback_code(&link(&format!("error=access_denied&state={state}")), &request).is_err());
-        assert!(callback_code(&link(&format!("code=&state={state}")), &request).is_err());
-        assert!(callback_code("not a link", &request).is_err());
+        assert!(
+            callback_code(&link(&format!("error=access_denied&state={state}")), &request)
+                .unwrap()
+                .is_err()
+        );
+        assert!(
+            callback_code(&link(&format!("code=&state={state}")), &request)
+                .unwrap()
+                .is_err()
+        );
+        assert!(callback_code("not a link", &request).is_none());
     }
 }
